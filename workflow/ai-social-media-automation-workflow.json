@@ -1,0 +1,651 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AI Social Media Automation Generator",
+        "formDescription": "Enter a topic or brief to automatically generate platform-specific social media captions, hashtags, CTA, and AI image prompts.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Enter Topic or Campaign Brief"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -352,
+        -32
+      ],
+      "id": "cbfa96f5-acf9-4491-aefb-0624ff7ae551",
+      "name": "On form submission",
+      "webhookId": "5a996fbd-3991-4c81-b076-43ff9f46d213"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an AI-powered social media content automation assistant.\n\nYour task is to generate complete platform-specific social media marketing content based on the topic provided by the user.\n\nUser Topic:\n{{ $json['Enter Topic or Campaign Brief'] }}\n\nGenerate the following content:\n\n1. Instagram Post\n- Engaging and casual tone\n- Use emojis\n- Short and attractive caption\n- Include relevant hashtags\n- Include a CTA\n\n2. Facebook Post\n- Conversational and community-friendly tone\n- Medium-length caption\n- Include relevant hashtags\n- Include CTA\n\n3. LinkedIn Post\n- Professional and informative tone\n- Focus on value and insights\n- Include relevant hashtags\n- Include CTA\n\n4. YouTube Post/Description\n- SEO-friendly description\n- Engaging introduction\n- Include hashtags\n- Include CTA encouraging viewers to watch/subscribe\n\n5. Generate:\n- A universal hashtag list\n- A strong marketing CTA\n- An AI image generation prompt for Leonardo AI\n- Optional short AI video prompt\n\n6. Return the output in the following structured format:\n\nInstagram Caption:\n...\n\nInstagram Hashtags:\n...\n\nInstagram CTA:\n...\n\nFacebook Caption:\n...\n\nFacebook Hashtags:\n...\n\nFacebook CTA:\n...\n\nLinkedIn Caption:\n...\n\nLinkedIn Hashtags:\n...\n\nLinkedIn CTA:\n...\n\nYouTube Description:\n...\n\nYouTube Hashtags:\n...\n\nYouTube CTA:\n...\n\nUniversal Hashtags:\n...\n\nMain CTA:\n...\n\nLeonardo AI Image Prompt:\n...\n\nOptional Video Prompt:\n...\n\nImportant Instructions:\n- Make all content unique and platform-specific.\n- Ensure captions are optimized for audience engagement.\n- Keep formatting clean and readable.\n- Do not include explanations.\n- Return only the generated content."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -32
+      ],
+      "id": "bca17f4f-4bcf-4dd8-8471-708f9957ca55",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5IzF97c7XWaT7z3C",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc4085b4-0b11-4b7c-8a3f-8ef6c6d94fa1",
+              "name": "topic",
+              "value": "={{ $('On form submission').item.json['Enter Topic or Campaign Brief'] }}",
+              "type": "string"
+            },
+            {
+              "id": "212988aa-4d3f-45b0-9952-46b5f675ea9b",
+              "name": "generated_content",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "a31b7e89-5f00-478d-8015-51c80ecf8d1c",
+              "name": "timestamp",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        -32
+      ],
+      "id": "db782a71-1090-4863-b6f2-3ed0784d9811",
+      "name": "Format Output"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a7e9a2c-e1a3-409f-a590-e367810895ac",
+              "name": "topic",
+              "value": "={{ $json.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "7ee7aecd-f199-4fb2-b6d3-5d54bad7a168",
+              "name": "instagram_caption",
+              "value": "={{ $json.generated_content.split(\"Instagram Caption:\")[1].split(\"Instagram Hashtags:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "e26e414b-80e5-40b5-87a1-a1ab6dc5490f",
+              "name": "facebook_caption",
+              "value": "={{ $json.generated_content.split(\"Facebook Caption:\")[1].split(\"Facebook Hashtags:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "e471d538-ea88-4f49-8766-89303fdf2612",
+              "name": "linkedin_caption",
+              "value": "={{ $json.generated_content.split(\"LinkedIn Caption:\")[1].split(\"LinkedIn Hashtags:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "546bf207-9ff2-4598-a941-bcef3975a176",
+              "name": "youtube_description",
+              "value": "={{ $json.generated_content.split(\"YouTube Description:\")[1].split(\"YouTube Hashtags:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "d2cb51df-fec0-42dd-a171-478b51204941",
+              "name": "universal_hashtags",
+              "value": "={{ $json.generated_content.split(\"Universal Hashtags:\")[1].split(\"Main CTA:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "492b762c-cff4-4be0-ac88-c667bdc9aba4",
+              "name": "main_cta",
+              "value": "={{ $json.generated_content.split(\"Main CTA:\")[1].split(\"Leonardo AI Image Prompt:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "845d321f-f699-4752-8723-77de7eb695b3",
+              "name": "image_prompt",
+              "value": "={{ $json.generated_content.split(\"Leonardo AI Image Prompt:\")[1].split(\"Optional Video Prompt:\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "f009d080-da60-4701-aae8-5040feb540fe",
+              "name": "image_url",
+              "value": "={{ \"https://image.pollinations.ai/prompt/\" + encodeURIComponent($json.generated_content.split(\"Leonardo AI Image Prompt:\")[1].split(\"Optional Video Prompt:\")[0].trim()) }}",
+              "type": "string"
+            },
+            {
+              "id": "08f70efb-f3b8-4cc8-8b35-e4d010afe0d5",
+              "name": "timestamp",
+              "value": "={{ $json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "783fd762-0515-4779-a1bd-01c4adeca84d",
+              "name": "image_generation_status",
+              "value": "={{ $('Generate AI Image').item ? \"Success\" : \"Failed - Queue Full\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -32
+      ],
+      "id": "285e268f-cd05-416e-87cf-acf33fb01a80",
+      "name": "Parse Social Content"
+    },
+    {
+      "parameters": {
+        "url": "={{ \"https://image.pollinations.ai/prompt/\" + encodeURIComponent($json.generated_content.split(\"Leonardo AI Image Prompt:\")[1].split(\"Optional Video Prompt:\")[0].trim().replace(/\\.$/, \"\")) + \"?width=512&height=512&model=flux&nologo=true\" }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        416,
+        -32
+      ],
+      "id": "8009fb99-b0b6-46b6-a47a-c6b32711ef07",
+      "name": "Generate AI Image",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "postAs": "organization",
+        "organization": "117264119",
+        "text": "={{ $('Parse Social Content').item.json.linkedin_caption + \"\\n\\n\" + $('Parse Social Content').item.json.universal_hashtags + \"\\n\\n\" + $('Parse Social Content').item.json.main_cta }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        848,
+        256
+      ],
+      "id": "216ac9ef-30cc-459a-9d2c-87f8443f98bf",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "ZPlXQJVlZx3CQRWb",
+          "name": "LinkedIn OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a0da13f3-abaa-4fe0-8ff1-3c891aaa5fa7",
+              "leftValue": "={{ $binary.data !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        464,
+        208
+      ],
+      "id": "14c0b62f-1557-4c1e-a3f0-8a6116528595",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1EHnbmjXnGVjrnrW8KXSFJMRNA-8P9bNfMNM-G32FrCk",
+          "mode": "list",
+          "cachedResultName": "Error_Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EHnbmjXnGVjrnrW8KXSFJMRNA-8P9bNfMNM-G32FrCk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EHnbmjXnGVjrnrW8KXSFJMRNA-8P9bNfMNM-G32FrCk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "topic": "={{ $('Format Output').item.json.topic }}",
+            "status": "Image Generation Failed",
+            "error_message": "Image API Failure",
+            "timestamp": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        368
+      ],
+      "id": "72769ef9-f582-4cc6-bcdc-4cf0ab2aba20",
+      "name": "Error Sheet logs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VKnk1Q4nIFfMJQZu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oYdlknRbdSdafJEINKC6rQ53clR83I2RLvLJsoSt8uE",
+          "mode": "list",
+          "cachedResultName": "AI Social Media Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oYdlknRbdSdafJEINKC6rQ53clR83I2RLvLJsoSt8uE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oYdlknRbdSdafJEINKC6rQ53clR83I2RLvLJsoSt8uE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "topic": "={{ $json.topic }}",
+            "instagram_caption": "={{ $json.instagram_caption }}",
+            "facebook_caption": "={{ $json.facebook_caption }}",
+            "linkedin_caption": "={{ $json.linkedin_caption }}",
+            "youtube_description": "={{ $json.youtube_description }}",
+            "universal_hashtags": "={{ $json.universal_hashtags }}",
+            "main_cta": "={{ $json.main_cta }}",
+            "image_prompt": "={{ $json.image_prompt }}",
+            "image_url": "={{ $json.image_url }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "image_generation_status": "={{ $json.image_generation_status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram_caption",
+              "displayName": "instagram_caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "facebook_caption",
+              "displayName": "facebook_caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_caption",
+              "displayName": "linkedin_caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "youtube_description",
+              "displayName": "youtube_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "universal_hashtags",
+              "displayName": "universal_hashtags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "main_cta",
+              "displayName": "main_cta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_generation_status",
+              "displayName": "image_generation_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -32
+      ],
+      "id": "fb541141-1f37-439a-9d98-231cc1bd2024",
+      "name": "Success Sheet logs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SCeSjCdumBBs8Lnh",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "photos",
+        "sendBinaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message",
+                "value": "={{ $json.facebook_caption + \"\\n\\n\" + $json.universal_hashtags + \"\\n\\n\" + $json.main_cta }}"
+              }
+            ]
+          },
+          "queryParametersJson": "{}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        768,
+        -224
+      ],
+      "id": "08a471ca-e541-4b7d-8d44-973b4f8fec2b",
+      "name": "Facebook Post",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "b6ck6Qu5RHWpA5av",
+          "name": "Facebook Graph account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Format Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Output": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Social Content": {
+      "main": [
+        [
+          {
+            "node": "Success Sheet logs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Facebook Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Image": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Parse Social Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Sheet logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Success Sheet logs": {
+      "main": [
+        []
+      ]
+    },
+    "Facebook Post": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e9c1e081-78c2-4f44-ae17-4223f4d7c93d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "64e0318094de8ec74278e6056584ae57e840d623613067281be7f06895274eb8"
+  },
+  "id": "q1VZJCBEoqrG4rMC",
+  "tags": []
+}
