@@ -340,16 +340,68 @@ Stores:
 
 Screenshots are available in the `/screenshots` folder.
 
-Included screenshots:
-- Workflow Overview
-- AI Content Generation
-- AI Image Generation
-- LinkedIn Posting
-- Facebook Posting
-- Google Sheets Logs
-- Error Handling Workflow
+# Screenshots
+
+## Form Input
+
+![Form Input](screenshots/01-form-input.png)
 
 ---
+
+## Workflow Overview
+
+![Workflow Overview](screenshots/02-workflow-overview.png)
+
+---
+
+## AI Content Generation
+
+![AI Content Generation](screenshots/03-gemini-output.png)
+
+---
+
+## AI Image Generation
+
+![AI Image Generation](screenshots/04-image-generation.png)
+
+---
+
+## IF Condition / Error Handling Logic
+
+![IF Condition](screenshots/05-if-condition.png)
+
+---
+
+## LinkedIn Post Node Execution
+
+![LinkedIn Post Node](screenshots/06-linkedin-post-node.png)
+
+---
+
+## Facebook Post Node Execution
+
+![Facebook Post Node](screenshots/07-facebook-post-node.png)
+
+---
+
+## Google Sheets Success Logs
+
+![Google Sheets Success Logs](screenshots/08-success-logs.png)
+
+---
+
+## LinkedIn Generated Post
+
+![LinkedIn Generated Post](screenshots/09-linkedin-post.png)
+
+---
+
+## Facebook Generated Post
+
+![Facebook Generated Post](screenshots/10-facebook-post.png)
+
+---
+
 
 # Demo Video
 
@@ -415,67 +467,7 @@ AI-Social-Media-Automation/
 ```
 
 ---
-# Screenshots
 
-## Form Input
-
-![Form Input](screenshots/01-form-input.png)
-
----
-
-## Workflow Overview
-
-![Workflow Overview](screenshots/02-workflow-overview.png)
-
----
-
-## AI Content Generation
-
-![AI Content Generation](screenshots/03-gemini-output.png)
-
----
-
-## AI Image Generation
-
-![AI Image Generation](screenshots/04-image-generation.png)
-
----
-
-## IF Condition / Error Handling Logic
-
-![IF Condition](screenshots/05-if-condition.png)
-
----
-
-## LinkedIn Post Node Execution
-
-![LinkedIn Post Node](screenshots/06-linkedin-post-node.png)
-
----
-
-## Facebook Post Node Execution
-
-![Facebook Post Node](screenshots/07-facebook-post-node.png)
-
----
-
-## Google Sheets Success Logs
-
-![Google Sheets Success Logs](screenshots/08-success-logs.png)
-
----
-
-## LinkedIn Generated Post
-
-![LinkedIn Generated Post](screenshots/09-linkedin-post.png)
-
----
-
-## Facebook Generated Post
-
-![Facebook Generated Post](screenshots/10-facebook-post.png)
-
----
 
 # Author
 
