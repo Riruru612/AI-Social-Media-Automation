@@ -469,6 +469,3 @@ AI-Social-Media-Automation/
 ---
 
 
-# Author
-
-Developed as part of the Final Selection Round Assignment for AI Social Media Automation using n8n.
